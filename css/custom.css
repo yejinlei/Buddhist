@@ -1,0 +1,241 @@
+/* ============================================================
+   佛学本体论 · 站点自定义样式
+   说明：这些规则原先写在页面内的 <style type="text/tailwindcss"> 块中，
+   该块依赖 Tailwind 官方 CDN 运行时编译，站点改用本地编译版 CSS 后即为
+   惰性代码，规则不会生效。此处统一迁移为独立样式表，供全站引用。
+   ============================================================ */
+
+/* ---------- 通用工具类 ---------- */
+.content-auto { content-visibility: auto; }
+
+.scrollbar-thin { scrollbar-width: thin; }
+.scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background-color: rgba(139, 90, 43, 0.3); border-radius: 2px; }
+
+.text-balance { text-wrap: balance; }
+
+.bg-paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+.lotus-pattern {
+  background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+}
+
+/* ---------- 图谱节点配色 ---------- */
+.node-sutra { color: #7B3F00; }
+.node-concept { color: #1E4D2B; }
+.node-person { color: #8B0000; }
+.node-sect { color: #4A148C; }
+
+/* ---------- 经文阅读排版 ---------- */
+.sutra-content {
+  line-height: 2.2;
+  font-size: 1.05rem;
+  text-indent: 2em;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-title {
+  font-weight: bold;
+  color: #8B4513;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  text-indent: 0;
+  border-bottom: 1px solid #e5d9c3;
+  padding-bottom: 0.5rem;
+}
+
+/* ---------- 经文字号调节（阅读页） ---------- */
+#sutra-text[data-fs="sm"] .sutra-content { font-size: 0.95rem; }
+#sutra-text[data-fs="md"] .sutra-content { font-size: 1.05rem; }
+#sutra-text[data-fs="lg"] .sutra-content { font-size: 1.25rem; }
+#sutra-text[data-fs="xl"] .sutra-content { font-size: 1.45rem; }
+
+/* 阅读工具条 */
+.read-toolbar {
+  position: sticky;
+  top: 68px;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  background: rgba(245, 240, 225, 0.96);
+  backdrop-filter: blur(4px);
+  border: 1px solid #e5d9c3;
+  border-radius: 10px;
+}
+.read-toolbar .rt-label { font-size: 0.8rem; color: #6b5b4a; }
+.read-toolbar button {
+  border: 1px solid #d9c9a8;
+  background: #fff;
+  color: #5b4a34;
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.read-toolbar button:hover { background: #f7f0dd; }
+.read-toolbar button.active { background: #B8860B; border-color: #B8860B; color: #fff; }
+
+/* 章节目录面板 */
+#toc-panel {
+  max-height: 60vh;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #e5d9c3;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  min-width: 240px;
+}
+#toc-panel a {
+  display: block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #4a3a2a;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#toc-panel a:hover { background: rgba(184, 134, 11, 0.14); }
+
+/* === 科判弹窗样式 === */
+.kepan-panel {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.kepan-node {
+  margin: 8px 0;
+  padding-left: 18px;
+  border-left: 2px solid rgba(139, 69, 19, 0.2);
+}
+.kepan-name {
+  font-weight: 600;
+  color: #6b3410;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kepan-type {
+  display: inline-block;
+  background: linear-gradient(135deg, #c49a6c, #a06b3a);
+  color: #fff;
+  font-size: 11px;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+.kepan-desc {
+  color: #8a6d42;
+  font-size: 13px;
+  margin-top: 2px;
+  line-height: 1.7;
+}
+.kepan-content {
+  color: #5c3c1a;
+  background: rgba(196, 154, 108, 0.1);
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin: 4px 0 6px;
+  line-height: 1.7;
+  font-family: serif;
+}
+.kepan-children {
+  margin-top: 4px;
+}
+
+/* 段末科判标签胶囊 */
+.kepan-tag-wrap { vertical-align: middle; display:inline-flex; gap:4px; flex-wrap:wrap; margin-left:6px; }
+.kepan-pill {
+  display:inline-block;
+  padding:1px 8px;
+  font-size:11px;
+  background:#f5e9d0;
+  color:#7b3f00;
+  border:1px solid #e0c896;
+  border-radius:12px;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.kepan-pill:hover { background:#e6d0a0; color:#5b2a00; }
+.kepan-pill i { margin-right:3px; font-size:10px; }
+
+/* 学者注弹窗中词典自动链接 */
+#note-pop .dict-term-in-note { color:#92400e; cursor:pointer; border-bottom:1px dashed #d97706; }
+#note-pop .dict-term-in-note:hover { color:#d97706; }
+#dict-pop .dict-link { color:#92400e; cursor:pointer; text-decoration:underline; }
+
+/* ===== 白话文翻译卡片 ===== */
+.baihua-tip{background:#fff8e1;border-left:4px solid #f0b429;padding:12px 16px;border-radius:6px;margin:12px 0;font-size:14px;color:#5c4a1f;}
+.baihua-intro{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-left:4px solid #43a047;padding:16px 20px;border-radius:8px;margin:16px 0;box-shadow:0 2px 6px rgba(67,160,71,.1);}
+.baihua-head{font-weight:bold;color:#2e7d32;font-size:15px;margin-bottom:8px;}
+.baihua-intro-text{font-size:14px;color:#33691e;line-height:1.8;}
+.baihua-card{background:linear-gradient(135deg,#fef9e7,#fdf6e3);border-left:4px solid #d97706;border-radius:8px;padding:14px 18px;margin:14px 0;box-shadow:0 2px 8px rgba(217,119,6,.1);line-height:1.9;}
+.baihua-section{display:inline-block;background:#d97706;color:#fff;padding:2px 10px;border-radius:10px;font-size:12px;margin-bottom:8px;font-weight:bold;}
+.baihua-text{font-size:15px;color:#5c3a1e;line-height:2;}
+#btn-baihua.active{background:#fef3c7;color:#92400e;}
+
+/* ============================================================
+   导航：佛学知识 下拉菜单（桌面悬停展开 / 移动端平铺）
+   ============================================================ */
+.nav-dropdown { position: relative; display: inline-block; }
+.nav-dropdown-toggle { cursor: pointer; white-space: nowrap; }
+.nav-dropdown-toggle .nav-caret { font-size: 9px; opacity: .7; margin-left: 2px; display: inline-block; }
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 132px;
+  background: #fffdf7;
+  border: 1px solid #e5d9c3;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(91,70,54,.18);
+  padding: 6px 0;
+  z-index: 300;
+}
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu { display: block; }
+.nav-dropdown-menu a {
+  display: block;
+  padding: 7px 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #5b4636 !important;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.nav-dropdown-menu a:hover { background: #f3ead6; color: #b8860b !important; }
+.nav-dropdown-menu--dark { background: #2c1810; border-color: rgba(212,175,55,.35); }
+.nav-dropdown-menu--dark a { color: #f0e6d2 !important; }
+.nav-dropdown-menu--dark a:hover { background: rgba(212,175,55,.20); color: #d4af37 !important; }
+
+@media (max-width: 767px) {
+  .nav-dropdown { display: block; width: 100%; }
+  .nav-dropdown-menu {
+    display: block;
+    position: static;
+    transform: none;
+    min-width: 0;
+    box-shadow: none;
+    border: 0;
+    background: transparent;
+    padding: 0 0 0 12px;
+  }
+  .nav-dropdown-menu--dark { background: transparent; border: 0; }
+  .nav-dropdown-menu a { padding: 4px 0; font-size: 13px; }
+  .nav-dropdown-toggle .nav-caret { display: none; }
+}

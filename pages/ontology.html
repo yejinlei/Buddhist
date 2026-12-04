@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本体总纲 · 四轴 × 七层 - 佛学本体论</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/tailwind.min.css">
+    <link rel="stylesheet" href="../css/tailwind-extra.css">
+    <link rel="stylesheet" href="../css/custom.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+    <link rel="stylesheet" href="../css/tailwind-fixes.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .layer-card{cursor:pointer;transition:all .18s ease;border-left:4px solid transparent}
+        .layer-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(139,90,43,.14)}
+        .layer-card.active{border-left-color:#D4AF37;background:#fffdf6}
+        .axis-card{cursor:pointer;transition:all .18s ease;border-top:4px solid transparent}
+        .axis-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(62,107,79,.14)}
+        .axis-card.active{border-top-color:#D4AF37;background:#fffdf6}
+        .class-node{border-left:2px solid #e7ddc8;padding-left:12px;margin-left:6px}
+        .cls-head{display:flex;align-items:baseline;gap:8px;cursor:pointer;padding:4px 0}
+        .cls-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#a07840;background:#f6efe0;border-radius:4px;padding:1px 6px}
+        .rel-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#3E6B4F}
+        .alias-tag{display:inline-block;font-size:10.5px;color:#7a6a52;background:#f2ecdd;border-radius:3px;padding:0 5px;margin:1px 2px}
+        .toggle{font-size:11px;color:#B8860B}
+        table.rel-table{width:100%;border-collapse:collapse;font-size:12.5px}
+        table.rel-table th{text-align:left;background:#f7f1e3;color:#6b5638;font-weight:600;padding:6px 8px;border-bottom:1px solid #e7ddc8}
+        table.rel-table td{padding:6px 8px;border-bottom:1px solid #f0e8d6;vertical-align:top}
+        .muted{color:#8a7a62}
+    </style>
+</head>
+<body class="bg-buddha-paper text-buddha-dark">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="../index.html" class="text-xl font-bold text-buddha-primary">🏛️ 佛学本体论</a>
+            <div class="flex gap-4 text-xs flex-wrap">
+                <a href="../index.html" class="hover:text-buddha-secondary">首页</a>
+                <a href="sutras.html" class="hover:text-buddha-secondary">全藏原典</a>
+                <a href="search.html" class="hover:text-buddha-secondary">全文检索</a>
+                <a href="dict.html" class="hover:text-buddha-secondary">佛学词典</a>
+                <a href="parallel.html" class="hover:text-buddha-secondary">异译对照</a>
+                <a href="graph.html" class="hover:text-buddha-secondary">义理图谱</a>
+                <a href="kepan.html" class="hover:text-buddha-secondary">科判导航</a>
+                <a href="ontology.html" class="text-buddha-primary font-bold">本体总纲</a>
+                <div class="nav-dropdown"><a href="javascript:void(0)" class="hover:text-buddha-secondary nav-dropdown-toggle" role="button" aria-haspopup="true">佛学知识<span class="nav-caret">▾</span></a><div class="nav-dropdown-menu"><a href="panjiao.html">宗派判教</a><a href="translation.html">佛典译学</a><a href="timeline.html">译传时间轴</a></div></div>
+                <a href="inference.html" class="hover:text-buddha-secondary">概念推演</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-buddha-primary mb-2">📐 本体总纲 · 四轴 × 七层</h1>
+        <p class="text-buddha-dark/70 mb-2">佛学本体论的权威定义（TBox）：以<strong>四轴</strong>（分类 / 内容 / 人物 / 事件）作为顶层分类骨架，以<strong>七层</strong>（元模型→信仰文化外延）作为抽象层级，两者正交融合；并把全藏经文的科判结构挂接为文本层实例。</p>
+        <p id="meta-line" class="text-xs muted mb-6"></p>
+
+        <div id="stat-bar" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-7 gap-3 mb-8"></div>
+
+        <!-- 站点地图（四轴 × 七层 坐标式导航） -->
+        <section class="mb-12">
+            <div class="flex items-start justify-between gap-4 flex-wrap mb-2">
+                <h2 class="text-xl font-bold text-buddha-primary">🗺️ 站点地图 · 按本体坐标导航</h2>
+                <div class="text-xs muted">格位中的数字为<span class="inline-block px-1.5 rounded bg-green-50 text-green-700">实时统计</span>，每补一批数据刷新即更新；灰色格位为待建页面</div>
+            </div>
+            <p class="text-sm muted mb-4">本页是全站的"坐标系"：横轴是你看佛经的<strong>维度</strong>（分类 / 义理 / 人物 / 事件），纵轴是信息的<strong>抽象层级</strong>（从元模型逐层下落到具体经文与信仰文化）。每张卡片都直达对应页面；<b>点击下方本体结构图节点</b>也会跳到对应页面。</p>
+            <div class="bg-white rounded-xl shadow-sm border border-buddha-gold/20 p-4 md:p-6 overflow-x-auto">
+                <div id="sitemap-grid" class="w-full"></div>
+                <div id="sitemap-legend" class="mt-3 flex flex-wrap gap-4 text-[11px] muted justify-center"></div>
+            </div>
+        </section>
+
+        <!-- 四轴 × 七层 属性正交交互图（D3.js v7） -->
+        <section class="mb-12">
+            <div class="flex items-start justify-between gap-4 flex-wrap mb-2">
+                <h2 class="text-xl font-bold text-buddha-primary">〇、本体结构交互图 · 四轴 × 七层 属性正交</h2>
+                <div id="ortho-meta" class="text-right"></div>
+            </div>
+            <p class="text-sm muted mb-4">
+                以 <b>D3.js</b> 交互呈现本体论核心：<strong>横轴 = 四轴</strong>（分类 / 内容 / 人物 / 事件），<strong>纵轴 = 七层</strong>（L0 元模型 → L6 信仰文化外延），每个格子的颜色深浅代表该 (轴,层) 组合下的实例体量；格子底部的圆点是具体的 <b>本体类节点</b>（大圆点=顶层类、小圆点=子类、右上角金点=跨轴类），点之间的彩色虚线是 <b>对象属性关系</b>（按关系组着色：分类 / 文本结构 / 宗派判教 / 义理 / 人物 / 事件）；顶部工具条可切换 <b>对象属性 / 继承层级 / 数据属性矩阵</b> 三种视图，并按关系组过滤边。
+            </p>
+            <ul class="text-xs muted mb-4 pl-5 list-disc space-y-0.5">
+                <li><b>滚轮缩放 / 拖拽平移</b>浏览大图；<b>悬停</b>节点/格子/连线看 tooltip 详情</li>
+                <li><b>点击节点</b>高亮其所有邻接关系，下方展开详情卡（父/子类、入/出关系、数据属性、数据来源、页面跳转）</li>
+                <li><b>点击轴头/层头</b>按轴/层筛选；<b>点击格子</b>展开该格全部类；<b>点击空白处</b>重置高亮</li>
+                <li>「数据属性」视图下，右侧出现字段覆盖矩阵，直观显示每类挂接了哪些字段（名称/梵名/译者/经号/字数等共 39 个数据属性）</li>
+            </ul>
+
+            <div class="bg-white rounded-xl shadow-sm border border-buddha-gold/20 p-4 md:p-6">
+                <div id="ortho-toolbar" class="mb-3"></div>
+                <div id="ortho-graph" class="w-full" style="min-height:620px"></div>
+                <div id="ortho-legend" class="mt-3"></div>
+                <div id="ortho-detail" class="mt-4"></div>
+            </div>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">一、四轴（顶层分类骨架）</h2>
+            <p class="text-sm muted mb-4">回答"从哪个维度看"。点击任一轴可筛选下方类树。</p>
+            <div id="axes" class="grid md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">二、七层（抽象层级）</h2>
+            <p class="text-sm muted mb-4">回答"抽象到哪一层"。轴与层正交：同一轴内可跨层，同一层内可跨轴。点击任一层可筛选下方类树。</p>
+            <div id="layers" class="grid md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">三、类体系（Class Hierarchy）</h2>
+            <p class="text-sm muted mb-4">每个根类同时标注所属「轴」与「层」。点击类名可展开/收起子类；可按轴或按层筛选。</p>
+            <div class="flex flex-col gap-2 mb-4">
+                <div id="axis-filter" class="flex flex-wrap gap-2 text-xs"></div>
+                <div id="layer-filter" class="flex flex-wrap gap-2 text-xs"></div>
+            </div>
+            <div id="classes" class="space-y-6"></div>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">四、关系谓词（Object Properties）</h2>
+            <p class="text-sm muted mb-4">统一以 snake_case 命名，原方案 camelCase 写法与旧拼音写法收入 aliases，以兼容既有数据与原方案语义。</p>
+            <div id="relations" class="space-y-6"></div>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">五、数据源登记（ABox）</h2>
+            <div class="bg-white rounded-lg shadow p-4 overflow-x-auto">
+                <table class="rel-table" id="datasets"></table>
+            </div>
+        </section>
+
+        <section class="mb-10" id="sec-instances">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">六、义理实例 ↔ 文本落点</h2>
+            <p class="text-sm muted mb-4">聚合文本本体的标引，展示义理概念、人物、宗派、部类在全藏 2506 部经文中的落点。点击任一项可查看关联经文。</p>
+            <div class="flex flex-wrap gap-2 mb-4 text-xs" id="il-tabs">
+                <button class="il-tab px-3 py-1 rounded-full bg-buddha-primary text-white" data-k="concept">概念</button>
+                <button class="il-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="figure">人物</button>
+                <button class="il-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="school">宗派</button>
+                <button class="il-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="category">部类</button>
+            </div>
+            <div id="il-body" class="bg-white rounded-lg shadow p-4">
+                <button id="il-load" class="px-4 py-2 bg-buddha-primary text-white rounded-lg text-sm">加载实例分布</button>
+            </div>
+        </section>
+
+        <section class="mb-10" id="sec-m2">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">七、M2 义理层实例（ABox · A2 义理轴）</h2>
+            <p class="text-sm muted mb-4">M2 是义理概念与实体层，把佛学本体论的 <strong>221 个义理概念（L1 10 / L2 60 / L3 151）</strong>、<strong>125 位人物</strong>、<strong>96 部核心经典</strong>、<strong>8 大宗派</strong>、<strong>1088 条义理关系</strong>统一成独立可下钻实例；引文均标注 t#### 经号回原典，旧数据缺字段标「（待考）」。</p>
+            <div class="flex flex-wrap gap-2 mb-4 text-xs" id="m2-tabs">
+                <button class="m2-tab px-3 py-1 rounded-full bg-buddha-primary text-white" data-k="concept">义理概念（L1–L3）</button>
+                <button class="m2-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="person">人物</button>
+                <button class="m2-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="sutra">核心经典</button>
+                <button class="m2-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="sect">八宗</button>
+                <button class="m2-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="rel">关系</button>
+            </div>
+            <div id="m2-body" class="bg-white rounded-lg shadow p-4">
+                <button id="m2-load" class="px-4 py-2 bg-buddha-primary text-white rounded-lg text-sm">加载 M2 义理层实例</button>
+            </div>
+        </section>
+
+        <section class="mb-10" id="sec-events">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">八、事件层实例（M4 · A4 事件轴）</h2>
+            <p class="text-sm muted mb-4">M4 事件层四种子类全部落地：<strong>法会（DharmaAssembly）</strong>、<strong>结集（Council）</strong>、<strong>译经传法（TransmissionEvent）</strong>、<strong>本生·本事·因缘故事（StoryEvent）</strong>。每部经实例通过对应字段反向关联，读经页「🌳 本体下钻」浮层可见其归属事件。</p>
+
+            <h3 class="text-lg font-semibold text-buddha-primary/90 mb-3 mt-6">8.1 法会（DharmaAssembly）</h3>
+            <p class="text-sm muted mb-3">根据各经序分「如是我聞：一時，佛在…」按说法地点聚合，关联字段 <code class="text-[11px] bg-paper px-1 rounded">dharma_assembly</code>。</p>
+            <div class="flex flex-wrap gap-2 mb-4 text-xs" id="da-tabs">
+                <button class="da-tab px-3 py-1 rounded-full bg-buddha-primary text-white" data-k="classic">主要法会</button>
+                <button class="da-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="auto">其他法会</button>
+                <button class="da-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="all">全部法会</button>
+            </div>
+            <div id="da-body" class="bg-white rounded-lg shadow p-4 mb-6">
+                <button id="da-load" class="px-4 py-2 bg-buddha-primary text-white rounded-lg text-sm">加载法会实例</button>
+            </div>
+
+            <h3 class="text-lg font-semibold text-buddha-primary/90 mb-3">8.2 结集（Council）</h3>
+            <p class="text-sm muted mb-3">佛教史上六次关键结集/结社，关联字段 <code class="text-[11px] bg-paper px-1 rounded">councils</code>。</p>
+            <div id="co-body" class="bg-white rounded-lg shadow p-4 mb-6">
+                <button id="co-load" class="px-4 py-2 bg-buddha-primary text-white rounded-lg text-sm">加载结集实例</button>
+            </div>
+
+            <h3 class="text-lg font-semibold text-buddha-primary/90 mb-3">8.3 译经传法（TransmissionEvent）</h3>
+            <p class="text-sm muted mb-3">按译者+朝代聚合的译经事件，以及东土关键祖师传法付法事件（禅宗灵山拈花、达摩东来、六祖得法、玄奘西行、天台付法）。关联字段 <code class="text-[11px] bg-paper px-1 rounded">transmission_events</code>。</p>
+            <div class="flex flex-wrap gap-2 mb-4 text-xs" id="tr-tabs">
+                <button class="tr-tab px-3 py-1 rounded-full bg-buddha-primary text-white" data-k="lineage">重要传法</button>
+                <button class="tr-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="major">主要译师</button>
+                <button class="tr-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="all">全部译经</button>
+            </div>
+            <div id="tr-body" class="bg-white rounded-lg shadow p-4 mb-6">
+                <button id="tr-load" class="px-4 py-2 bg-buddha-primary text-white rounded-lg text-sm">加载译经/传法实例</button>
+            </div>
+
+            <h3 class="text-lg font-semibold text-buddha-primary/90 mb-3">8.4 本生·本事·因缘故事（StoryEvent）</h3>
+            <p class="text-sm muted mb-3">收录汉译佛典中著名本生、本事、因缘、譬喻故事（九色鹿、舍身饲虎、目连救母、须大拏、睒子、降魔成道、八相成道、百喻等），以及本缘部/譬喻类经典按品识别的故事。关联字段 <code class="text-[11px] bg-paper px-1 rounded">story_events</code>。</p>
+            <div class="flex flex-wrap gap-2 mb-4 text-xs" id="st-tabs">
+                <button class="st-tab px-3 py-1 rounded-full bg-buddha-primary text-white" data-k="famous">著名故事</button>
+                <button class="st-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="auto">品目·因缘</button>
+                <button class="st-tab px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-k="all">全部故事</button>
+            </div>
+            <div id="st-body" class="bg-white rounded-lg shadow p-4">
+                <button id="st-load" class="px-4 py-2 bg-buddha-primary text-white rounded-lg text-sm">加载故事实例</button>
+            </div>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">九、落地路线（M1–M5）与质量校验</h2>
+            <div id="process" class="grid md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section class="mb-10">
+            <h2 class="text-xl font-bold text-buddha-primary mb-4">十、本次融合修订记录（v3.0.0）</h2>
+            <ul id="fixes" class="list-disc list-inside text-sm text-buddha-dark/85 space-y-1 bg-white rounded-lg shadow p-5"></ul>
+        </section>
+    </main>
+
+    <footer class="border-t border-paper mt-12 py-6 text-center text-xs muted">
+        <p>佛学本体论 · 四轴 × 七层融合本体体系 · 语料依据 CBETA 大正藏</p>
+        <p class="mt-1"><a href="../index.html" class="text-buddha-primary">返回首页</a></p>
+    </footer>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="../js/ontology-ortho-d3.js"></script>
+    <script src="../js/site-map.js"></script>
+    <script>
+    (function(){
+        var AXIS_TAG = {A1:'分类轴',A2:'内容轴',A3:'人物轴',A4:'事件轴'};
+        var AXIS_COLOR = {A1:'#8B5A2B',A2:'#3E6B4F',A3:'#9c4a4a',A4:'#6a5aa0'};
+        var LAYER_TAG = {L0:'元模型',L1:'教理本体',L2:'义理范畴',L3:'宗派体系',L4:'文本载体',L5:'人物传承',L6:'信仰文化外延'};
+        var LAYER_COLOR = {L0:'#8a8a8a',L1:'#B8860B',L2:'#3E6B4F',L3:'#8B5A2B',L4:'#2f5d8a',L5:'#9c4a4a',L6:'#6a5aa0'};
+        var FILTER = {axis:'all', layer:'all'};
+        function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+        function arr(v){ if(v==null) return []; return Array.isArray(v)?v:[v]; }
+
+        Promise.all([
+            fetch('../data/ontology-schema.json',{cache:'no-cache'}).then(function(r){return r.json();})
+        ]).then(function(res){
+            var d = res[0];
+            render(d);
+        }).catch(function(e){
+            document.getElementById('classes').innerHTML = '<p class="text-red-600 text-sm">本体数据加载失败：'+esc(e.message)+'</p>';
+        });
+
+        function render(d){
+            var meta = d.meta||{}, stats = d.stats||{};
+            document.getElementById('meta-line').textContent =
+                (meta.name||'佛学本体论')+' · v'+(meta.version||'')+' · '+(meta.structure||'')+' · 命名空间 '+(meta.namespace||'')+' · 依据 '+(meta.basis||'');
+
+            // 统计条
+            var statItems = [
+                ['轴', stats.axes],['层', stats.layers],['类', stats.classes],['数据属性', stats.properties],
+                ['关系谓词', stats.relations],['关系组', stats.relation_groups],['数据源', stats.datasets]
+            ];
+            document.getElementById('stat-bar').innerHTML = statItems.map(function(it){
+                return '<div class="bg-white rounded-lg shadow px-4 py-3 text-center"><div class="text-2xl font-bold text-buddha-primary">'+esc(it[1])+'</div><div class="text-xs muted">'+esc(it[0])+'</div></div>';
+            }).join('');
+
+            // 轴卡片
+            var axes = d.axes||[];
+            var perAxis = {};
+            (d.classes||[]).forEach(function(c){
+                arr(c.axis).forEach(function(a){ perAxis[a]=(perAxis[a]||0)+1+countSubsOnAxis(c,a); });
+            });
+            document.getElementById('axes').innerHTML = axes.map(function(a){
+                var color = AXIS_COLOR[a.id]||'#8B5A2B';
+                return '<div class="axis-card bg-white rounded-lg shadow p-4" data-axis="'+esc(a.id)+'" style="border-top-color:'+color+'">'
+                    +'<div class="flex items-center justify-between mb-1"><span class="font-bold text-buddha-primary">'+esc(a.id)+'</span>'
+                    +'<span class="text-[11px] px-2 py-0.5 rounded-full" style="background:'+color+'1a;color:'+color+'">'+esc(AXIS_TAG[a.id]||'')+'</span></div>'
+                    +'<div class="text-sm font-semibold mb-1">'+esc(a.name)+'</div>'
+                    +'<div class="text-xs muted leading-relaxed">'+esc(a.description||'')+'</div>'
+                    +'<div class="text-[11px] mt-2 muted">相关类 '+ (perAxis[a.id]||0) +' 个</div>'
+                    +'</div>';
+            }).join('');
+
+            // 层卡片
+            var layers = d.layers||[];
+            var perLayer = {};
+            (d.classes||[]).forEach(function(c){ perLayer[c.layer]=(perLayer[c.layer]||0)+1+countSubs(c); });
+            document.getElementById('layers').innerHTML = layers.map(function(l){
+                var color = LAYER_COLOR[l.id]||'#8B5A2B';
+                return '<div class="layer-card bg-white rounded-lg shadow p-4" data-layer="'+esc(l.id)+'" style="border-left-color:'+color+'">'
+                    +'<div class="flex items-center justify-between mb-1"><span class="font-bold text-buddha-primary">'+esc(l.id)+'</span>'
+                    +'<span class="text-[11px] px-2 py-0.5 rounded-full" style="background:'+color+'1a;color:'+color+'">'+esc(LAYER_TAG[l.id]||'')+'</span></div>'
+                    +'<div class="text-sm font-semibold mb-1">'+esc(l.name)+'</div>'
+                    +'<div class="text-xs muted leading-relaxed">'+esc(l.description||'')+'</div>'
+                    +'<div class="text-[11px] mt-2 muted">类 '+ (perLayer[l.id]||0) +' 个</div>'
+                    +'</div>';
+            }).join('');
+
+            // 轴筛选按钮
+            var axisBtns = ['<button class="axis-btn filter-btn px-3 py-1 rounded-full bg-buddha-primary text-white" data-f="all">全部轴</button>'];
+            axes.forEach(function(a){
+                axisBtns.push('<button class="axis-btn filter-btn px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-f="'+esc(a.id)+'">'+esc(a.id+' '+a.name)+'</button>');
+            });
+            document.getElementById('axis-filter').innerHTML = axisBtns.join('');
+
+            // 层筛选按钮
+            var layerBtns = ['<button class="layer-btn filter-btn px-3 py-1 rounded-full bg-buddha-primary text-white" data-f="all">全部层</button>'];
+            layers.forEach(function(l){
+                layerBtns.push('<button class="layer-btn filter-btn px-3 py-1 rounded-full bg-white border border-paper hover:bg-paper" data-f="'+esc(l.id)+'">'+esc(l.id+' '+l.name)+'</button>');
+            });
+            document.getElementById('layer-filter').innerHTML = layerBtns.join('');
+
+            // 类树
+            renderClasses(d.classes||[]);
+            // 关系
+            renderRelations(d.relations||{});
+            // 数据源
+            renderDatasets(d.datasets||[]);
+            // 修订
+            document.getElementById('fixes').innerHTML = (d.fixes||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+            // 落地流程
+            renderProcess(d.process||{});
+
+            bind(d);
+            initInstances();
+        }
+
+        function countSubs(c){ var n=0; (c.subclasses||[]).forEach(function(s){ n+=1+countSubs(s); }); return n; }
+        function countSubsOnAxis(c, axis){ var n=0; (c.subclasses||[]).forEach(function(s){ var ax=arr(s.axis||c.axis); if(ax.indexOf(axis)>=0) n+=1; n+=countSubsOnAxis(Object.assign({axis:c.axis},s),axis); }); return n; }
+
+        function renderClasses(classes){
+            var host = document.getElementById('classes');
+            host.innerHTML = classes.map(function(c){ return classBlock(c); }).join('');
+            host.querySelectorAll('.cls-head').forEach(function(h){
+                h.addEventListener('click', function(){
+                    var subs = h.parentElement.querySelector('.cls-subs');
+                    if(!subs) return;
+                    subs.style.display = subs.style.display==='none' ? '' : 'none';
+                    var t = h.querySelector('.toggle');
+                    if(t) t.textContent = subs.style.display==='none' ? '▸ 展开' : '▾ 收起';
+                });
+            });
+            host.querySelectorAll('.cls-subs').forEach(function(s){
+                var depth = s.getAttribute('data-depth');
+                if(depth && +depth>1) s.style.display='none';
+            });
+            host.querySelectorAll('.cls-head .toggle').forEach(function(t){
+                var subs=t.closest('.cls-wrap').querySelector('.cls-subs');
+                if(subs && subs.style.display==='none') t.textContent='▸ 展开';
+            });
+        }
+
+        function classBlock(c, depth){
+            depth = depth||0;
+            var subs = c.subclasses||[];
+            var layerColor = LAYER_COLOR[c.layer]||'#8B5A2B';
+            var axes = arr(c.axis||[]);
+            var axTags = axes.map(function(a){
+                var c2 = AXIS_COLOR[a]||'#8B5A2B';
+                return '<span class="text-[11px] px-1.5 py-0.5 rounded" style="background:'+c2+'1a;color:'+c2+'">'+esc(a)+'</span>';
+            }).join('');
+            var ex = arr(c.examples);
+            var al = arr(c.aliases);
+            var html = '<div class="cls-wrap" data-axes="'+esc(axes.join(','))+'" data-layer="'+esc(c.layer)+'" data-depth="'+depth+'">';
+            html += '<div class="cls-head">'
+                + (subs.length? '<span class="toggle">▾ 收起</span>' : '<span class="toggle" style="visibility:hidden">·</span>')
+                + '<span class="cls-id">'+esc(c.id)+'</span>'
+                + '<span class="font-semibold">'+esc(c.label)+'</span>'
+                + axTags
+                + '<span class="text-[11px] px-1.5 py-0.5 rounded" style="background:'+layerColor+'1a;color:'+layerColor+'">'+esc(c.layer)+'</span>'
+                + (al.length?al.map(function(a){return '<span class="alias-tag">'+esc(a)+'</span>';}).join(''):'')
+                + '</div>';
+            if(c.description){ html += '<div class="text-xs muted mb-1" style="padding-left:52px">'+esc(c.description)+'</div>'; }
+            if(ex.length){ html += '<div class="mb-1" style="padding-left:52px">'+ex.map(function(e){return '<span class="alias-tag">'+esc(e)+'</span>';}).join('')+'</div>'; }
+            if(subs.length){
+                html += '<div class="cls-subs class-node" data-depth="'+(depth+1)+'">'+subs.map(function(s){return classBlock(Object.assign({axis:c.axis,layer:c.layer},s),depth+1);}).join('')+'</div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function renderRelations(groups){
+            var host = document.getElementById('relations');
+            var keys = Object.keys(groups);
+            host.innerHTML = keys.map(function(g){
+                var rows = (groups[g]||[]).map(function(r){
+                    var aliases = arr(r.aliases).map(function(a){return '<span class="alias-tag">'+esc(a)+'</span>';}).join('');
+                    var dr = [r.domain,r.range].filter(Boolean).map(function(x){return esc([].concat(x).join(' / '));}).join(' → ');
+                    var flags = [];
+                    if(r.symmetric) flags.push('对称');
+                    if(r.asymmetric) flags.push('反对称');
+                    if(r.inverse) flags.push('逆 '+esc(r.inverse));
+                    var origins = arr(r.origin);
+                    var srcCell = (origins.length? '<div class="text-[11px] muted">来源：'+origins.map(esc).join('、')+'</div>' : '')
+                                 + (r.storage? '<div class="text-[11px] muted mt-1">存放：'+esc(r.storage)+'</div>' : '')
+                                 + (r.generator? '<div class="text-[11px] muted mt-1">生成：'+esc(r.generator)+'</div>' : '');
+                    var axTag = r.axis? ' <span class="text-[11px] px-1.5 py-0.5 rounded" style="background:#B8860B1a;color:#B8860B">'+esc(r.axis)+'</span>' : '';
+                    return '<tr>'
+                        +'<td class="rel-id">'+esc(r.id)+'</td>'
+                        +'<td><b>'+esc(r.label)+'</b>'+axTag+'</td>'
+                        +'<td>'+dr+'</td>'
+                        +'<td class="muted">'+esc(r.description||'')+'</td>'
+                        +'<td>'+(aliases||'')+(flags.length?'<div class="text-[11px] muted mt-1">'+flags.join(' · ')+'</div>':'')+'</td>'
+                        +'<td class="muted">'+(srcCell||'—')+'</td>'
+                        +'</tr>';
+                }).join('');
+                return '<div class="bg-white rounded-lg shadow p-4 overflow-x-auto">'
+                    +'<h3 class="font-bold text-buddha-primary mb-2">'+esc(g)+' <span class="text-xs muted">('+(groups[g]||[]).length+')</span></h3>'
+                    +'<table class="rel-table"><thead><tr><th style="width:130px">id</th><th style="width:110px">名称 / 轴</th><th style="width:170px">domain → range</th><th>说明</th><th style="width:190px">别名 / 特性</th><th style="width:260px">数据来源 / 存放位置</th></tr></thead><tbody>'
+                    +rows+'</tbody></table></div>';
+            }).join('');
+        }
+
+        function renderDatasets(ds){
+            var rows = ds.map(function(x){
+                return '<tr><td class="rel-id">'+esc(x.path)+'</td><td>'+esc(x.entity)+'</td><td>'+(x.count!=null?esc(x.count):'—')+'</td><td class="muted">'+esc(x.note||'')+'</td></tr>';
+            }).join('');
+            document.getElementById('datasets').innerHTML =
+                '<thead><tr><th style="width:230px">数据文件</th><th style="width:230px">实体类</th><th style="width:70px">数量</th><th>说明</th></tr></thead><tbody>'+rows+'</tbody>';
+        }
+
+        function renderProcess(proc){
+            var host = document.getElementById('process');
+            var phases = arr(proc.phases);
+            var checks = arr(proc.quality_checks);
+            var ph = phases.length ? '<div class="bg-white rounded-lg shadow p-4"><h3 class="font-bold text-buddha-primary mb-3">M1–M5 落地路线</h3>'
+                + '<ol class="list-decimal list-inside text-sm space-y-1">'
+                + phases.map(function(p,i){return '<li><span class="font-medium">'+esc(p)+'</span>'+(i<3?' <span class="text-[11px] text-green-700">（已完成）</span>':(i===3?' <span class="text-[11px] text-amber-700">（进行中）</span>':' <span class="text-[11px] muted">（规划中）</span>'))+'</li>';}).join('')
+                + '</ol></div>' : '';
+            var qc = checks.length ? '<div class="bg-white rounded-lg shadow p-4"><h3 class="font-bold text-buddha-primary mb-3">六项质量校验</h3>'
+                + '<ul class="list-disc list-inside text-sm space-y-1 muted">'
+                + checks.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')
+                + '</ul></div>' : '';
+            host.innerHTML = ph + qc;
+        }
+
+        function bind(d){
+            // 轴卡片点击 -> 筛选
+            document.querySelectorAll('.axis-card').forEach(function(card){
+                card.addEventListener('click', function(){
+                    FILTER.axis = card.getAttribute('data-axis');
+                    syncFilterBtns();
+                    applyFilter();
+                    document.getElementById('classes').scrollIntoView({behavior:'smooth',block:'start'});
+                });
+            });
+            // 层卡片点击 -> 筛选
+            document.querySelectorAll('.layer-card').forEach(function(card){
+                card.addEventListener('click', function(){
+                    FILTER.layer = card.getAttribute('data-layer');
+                    syncFilterBtns();
+                    applyFilter();
+                    document.getElementById('classes').scrollIntoView({behavior:'smooth',block:'start'});
+                });
+            });
+            document.querySelectorAll('.axis-btn').forEach(function(btn){
+                btn.addEventListener('click', function(){ FILTER.axis = btn.getAttribute('data-f'); syncFilterBtns(); applyFilter(); });
+            });
+            document.querySelectorAll('.layer-btn').forEach(function(btn){
+                btn.addEventListener('click', function(){ FILTER.layer = btn.getAttribute('data-f'); syncFilterBtns(); applyFilter(); });
+            });
+        }
+        function syncFilterBtns(){
+            document.querySelectorAll('.axis-btn').forEach(function(b){
+                var on = b.getAttribute('data-f')===FILTER.axis;
+                b.className = 'axis-btn filter-btn px-3 py-1 rounded-full ' + (on?'bg-buddha-primary text-white':'bg-white border border-paper hover:bg-paper');
+            });
+            document.querySelectorAll('.layer-btn').forEach(function(b){
+                var on = b.getAttribute('data-f')===FILTER.layer;
+                b.className = 'layer-btn filter-btn px-3 py-1 rounded-full ' + (on?'bg-buddha-primary text-white':'bg-white border border-paper hover:bg-paper');
+            });
+            document.querySelectorAll('.axis-card').forEach(function(c){
+                c.classList.toggle('active', c.getAttribute('data-axis')===FILTER.axis && FILTER.axis!=='all');
+            });
+            document.querySelectorAll('.layer-card').forEach(function(c){
+                c.classList.toggle('active', c.getAttribute('data-layer')===FILTER.layer && FILTER.layer!=='all');
+            });
+        }
+        function applyFilter(){
+            document.querySelectorAll('#classes .cls-wrap[data-depth="0"]').forEach(function(w){
+                var layer = w.getAttribute('data-layer');
+                var axes = (w.getAttribute('data-axes')||'').split(',');
+                var axisOk = (FILTER.axis==='all') || axes.indexOf(FILTER.axis)>=0;
+                var layerOk = (FILTER.layer==='all') || layer===FILTER.layer;
+                w.style.display = (axisOk && layerOk) ? '' : 'none';
+            });
+        }
+
+        // ===== 义理实例 ↔ 文本落点 =====
+        var IL = null, IL_KEY = 'concept';
+        function ensureIL(){
+            if(IL) return Promise.resolve(IL);
+            return fetch('../ontology/instance-links.json',{cache:'no-cache'})
+                .then(function(r){return r.json();})
+                .then(function(d){ IL = d; return d; });
+        }
+        function initInstances(){
+            var loadBtn = document.getElementById('il-load');
+            if(loadBtn) loadBtn.addEventListener('click', function(){ loadIL(IL_KEY); });
+            document.querySelectorAll('.il-tab').forEach(function(t){
+                t.addEventListener('click', function(){
+                    IL_KEY = t.getAttribute('data-k');
+                    document.querySelectorAll('.il-tab').forEach(function(b){
+                        var on = b===t;
+                        b.className = 'il-tab px-3 py-1 rounded-full ' + (on?'bg-buddha-primary text-white':'bg-white border border-paper hover:bg-paper');
+                    });
+                    if(IL) renderIL(IL_KEY); else loadIL(IL_KEY);
+                });
+            });
+        }
+        function loadIL(key){
+            var body = document.getElementById('il-body');
+            body.innerHTML = '<p class="text-sm muted">加载中…</p>';
+            ensureIL().then(function(){ renderIL(key); })
+                .catch(function(e){ body.innerHTML = '<p class="text-sm text-red-600">加载失败：'+esc(e.message)+'</p>'; });
+        }
+        function renderIL(key){
+            var body = document.getElementById('il-body');
+            var idx = (IL && IL[key]) || {};
+            var keys = Object.keys(idx).sort(function(a,b){ return idx[b].count - idx[a].count; });
+            if(!keys.length){ body.innerHTML = '<p class="text-sm muted">无数据</p>'; return; }
+            var rows = keys.map(function(k){
+                var it = idx[k];
+                var texts = it.texts.slice(0,12).map(function(t){
+                    return '<a href="sutras.html?load='+esc(t)+'" class="alias-tag" style="text-decoration:none">'+esc(t)+'</a>';
+                }).join('');
+                var more = it.texts.length>12 ? '<span class="text-[11px] muted"> …等 '+it.texts.length+' 部</span>' : '';
+                return '<div class="py-2 border-b border-paper">'
+                    +'<div class="flex items-baseline gap-2"><span class="cls-id">'+esc(k)+'</span><b>'+esc(it.name)+'</b>'
+                    +'<span class="text-[11px] muted">'+it.count+' 部</span></div>'
+                    +'<div class="mt-1">'+texts+more+'</div></div>';
+            }).join('');
+            var meta = (IL && IL.meta) || {};
+            body.innerHTML = '<p class="text-xs muted mb-2">共 '+keys.length+' 项 · 语料 '+esc(meta.total_texts||2506)+' 部</p>'
+                + '<div class="max-h-[520px] overflow-y-auto">'+rows+'</div>';
+        }
+
+        // ===== M2 义理层实例 =====
+        var M2 = null;
+        var M2_REL = null;
+        var M2_KEY = 'concept';
+        function ensureM2(){
+            var p1 = fetch('../ontology/instances/m2_index.json',{cache:'no-cache'}).then(function(r){return r.json();});
+            var p2 = fetch('../ontology/instances/relations.json',{cache:'no-cache'}).then(function(r){return r.json();});
+            return Promise.all([p1,p2]).then(function(arr){ M2 = arr[0]; M2_REL = arr[1].relations; return M2; });
+        }
+        function initM2(){
+            var btn = document.getElementById('m2-load');
+            if(btn) btn.addEventListener('click', function(){ loadM2(M2_KEY); });
+            document.querySelectorAll('.m2-tab').forEach(function(t){
+                t.addEventListener('click', function(){
+                    M2_KEY = t.getAttribute('data-k');
+                    document.querySelectorAll('.m2-tab').forEach(function(b){
+                        var on = b===t;
+                        b.className = 'm2-tab px-3 py-1 rounded-full '+(on?'bg-buddha-primary text-white':'bg-white border border-paper hover:bg-paper');
+                    });
+                    if(M2) renderM2(M2_KEY); else loadM2(M2_KEY);
+                });
+            });
+        }
+        function loadM2(key){
+            var body = document.getElementById('m2-body');
+            body.innerHTML = '<p class="text-sm muted">加载中…</p>';
+            ensureM2().then(function(){ renderM2(key); })
+                .catch(function(e){ body.innerHTML='<p class="text-sm text-red-600">加载失败：'+esc(e.message)+'</p>'; });
+        }
+        function renderM2(key){
+            var body = document.getElementById('m2-body');
+            if(!M2){ body.innerHTML='<p class="text-sm muted">无数据</p>'; return; }
+            var list = M2[key+'s'] || [];
+            var meta = M2.meta || {};
+            var count = meta['total_'+key+'s'] || list.length;
+            var layerTag = function(layer){
+                var m={'L1':'bg-red-50 text-red-700','L2':'bg-orange-50 text-orange-700','L3':'bg-emerald-50 text-emerald-700'};
+                return '<span class="text-[11px] px-2 py-0.5 rounded-full '+(m[layer]||'bg-paper text-stone-600')+'">'+esc(layer||'')+'</span>';
+            };
+            var catTag = function(c, color){
+                if(!c) return '';
+                return '<span class="text-[11px] px-2 py-0.5 rounded-full '+color+'">'+esc(c)+'</span>';
+            };
+            var tcolor='bg-sky-50 text-sky-700';
+            var cards = '';
+            if(key==='concept'){
+                cards = list.map(function(c){
+                    return '<div class="border border-paper rounded-lg p-3 hover:shadow-md transition">'
+                        +'<div class="flex items-baseline gap-2 mb-1 flex-wrap">'
+                        +'<span class="cls-id">'+esc(c.id)+'</span>'
+                        +'<b class="text-buddha-primary text-sm">'+esc(c.name)+'</b>'
+                        +layerTag(c.layer)
+                        +catTag(c.primary_sect,tcolor)
+                        +'</div>'
+                        +'<div class="text-[12px] text-buddha-dark/85">'+esc(c.definition_short||'（待考）')+'</div>'
+                        +'</div>';
+                }).join('');
+            } else if(key==='person'){
+                cards = list.map(function(p){
+                    return '<div class="border border-paper rounded-lg p-3 hover:shadow-md transition">'
+                        +'<div class="flex items-baseline gap-2 mb-1 flex-wrap">'
+                        +'<span class="cls-id">'+esc(p.id)+'</span>'
+                        +'<b class="text-buddha-primary text-sm">'+esc(p.name)+'</b>'
+                        +catTag(p.category,'bg-amber-50 text-amber-700')
+                        +(p.sect?'<span class="text-[11px] px-2 py-0.5 rounded-full '+tcolor+'">'+esc(p.sect)+'</span>':'')
+                        +'</div>'
+                        +'<div class="text-[12px] muted">'+esc(p.era||'')+(p.place?' · '+esc(p.place):'')+'</div>'
+                        +'</div>';
+                }).join('');
+            } else if(key==='sutra'){
+                cards = list.map(function(s){
+                    var link = s.taisho_id ? '<a href="sutras.html?load='+esc(s.taisho_id.replace('T','t').toLowerCase())+'" class="alias-tag" style="text-decoration:none">'+esc(s.taisho_id)+'</a>' : '';
+                    return '<div class="border border-paper rounded-lg p-3 hover:shadow-md transition">'
+                        +'<div class="flex items-baseline gap-2 mb-1 flex-wrap">'
+                        +'<span class="cls-id">'+esc(s.id)+'</span>'
+                        +link
+                        +'<b class="text-buddha-primary text-sm">'+esc(s.name)+'</b>'
+                        +catTag(s.category,'bg-violet-50 text-violet-700')
+                        +'</div>'
+                        +'<div class="text-[12px] muted">'+esc(s.translator||'（待考）')+'</div>'
+                        +'</div>';
+                }).join('');
+            } else if(key==='sect'){
+                cards = list.map(function(s){
+                    return '<div class="border border-paper rounded-lg p-3 hover:shadow-md transition">'
+                        +'<div class="flex items-baseline gap-2 mb-1 flex-wrap">'
+                        +'<span class="cls-id">'+esc(s.id)+'</span>'
+                        +'<b class="text-buddha-primary text-sm">'+esc(s.name)+'</b>'
+                        +'</div>'
+                        +'<div class="text-[12px] muted">开宗：'+esc(s.founder||'')+' · '+esc(s.found_time||'')+'</div>'
+                        +'<div class="text-[12px] text-buddha-dark/85 mt-1">'+esc((s.core_doctrine||'').toString().slice(0,80))+'</div>'
+                        +'</div>';
+                }).join('');
+            } else if(key==='rel'){
+                var types = {};
+                M2_REL.forEach(function(r){
+                    var t = r.type||'generic';
+                    types[t] = (types[t]||0)+1;
+                });
+                var typeNames = {
+                    subdivision:'细分(概念层级)',subsumption:'摄属',contains:'含/化法化仪',
+                    identity:'即(同义)',nonduality:'相即',implies:'蕴含',manifests:'体现',
+                    reveals:'所显',based_on:'宗依',core_of:'核心',root_of:'根本',
+                    outline_of:'总纲',refutes:'破',depends_on:'所依',
+                    contrast_with:'对',essence_of:'体/为体',establishes:'成',
+                    inherent_in:'性具',aspect_of:'相',instantly_contains:'一念具',
+                    stage_of:'阶位/位',samadhi_prajna:'定慧',elaborates:'阐发',
+                    gate_of:'门',metaphor_of:'喻',classifies:'判',points_to:'旨归',
+                    school_of:'宗',dharma_of:'法',function_of:'用/机用',
+                    provision_of:'资粮',practice_of:'行/观行',birthplace_of:'生处',
+                    vow_of:'本愿',founds:'开宗',propagates:'开宗/弘传',
+                    transmits_dharma_to:'付法',disciple_of:'门人/弟子',attendant_of:'胁侍',
+                    protects:'护法',emanation_of:'化身',translated_by:'译出/著',
+                    parallel_translation:'同经异译',mutual_perfuming:'互熏',
+                    leads_to:'牵引',responds_to:'感',verifies:'印证',arises_from:'缘起',
+                    meaning_of:'义',returns_to:'为归',relates_to:'间',generic:'通用/待考',
+                    chujing:'出处',hexin:'核心',huaxian:'化身'
+                };
+                var rows = Object.keys(types).sort(function(a,b){return types[b]-types[a];}).map(function(t){
+                    return '<tr><td class="p-2 text-[12px] font-mono text-buddha-primary">'+esc(t)+'</td>'
+                        +'<td class="p-2 text-[12px]">'+esc(typeNames[t]||t)+'</td>'
+                        +'<td class="p-2 text-[12px] text-right"><strong>'+types[t]+'</strong></td></tr>';
+                }).join('');
+                body.innerHTML = '<p class="text-xs muted mb-3">共 '+M2_REL.length+' 条义理关系 · 跨概念/人物/经典/宗派四类节点</p>'
+                    +'<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="border-b border-paper"><th class="p-2 text-left">关系码</th><th class="p-2 text-left">中文语义</th><th class="p-2 text-right">条数</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+                return;
+            }
+            body.innerHTML = '<p class="text-xs muted mb-3">共 '+count+' 项 · 数据版本 '+esc(meta.version||'')+' · 点击 taisho_id 可跳转经文</p>'
+                +'<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[640px] overflow-y-auto">'+cards+'</div>';
+        }
+
+        // ===== 事件层·法会实例 =====
+        var DA = null, DA_KEY = 'classic';
+        function ensureDA(){
+            if(DA) return Promise.resolve(DA);
+            return fetch('../ontology/dharma_assemblies.json',{cache:'no-cache'})
+                .then(function(r){return r.json();})
+                .then(function(d){ DA = d; return d; });
+        }
+        function initDA(){
+            var loadBtn = document.getElementById('da-load');
+            if(loadBtn) loadBtn.addEventListener('click', function(){ loadDA(DA_KEY); });
+            document.querySelectorAll('.da-tab').forEach(function(t){
+                t.addEventListener('click', function(){
+                    DA_KEY = t.getAttribute('data-k');
+                    document.querySelectorAll('.da-tab').forEach(function(b){
+                        var on = b===t;
+                        b.className = 'da-tab px-3 py-1 rounded-full ' + (on?'bg-buddha-primary text-white':'bg-white border border-paper hover:bg-paper');
+                    });
+                    if(DA) renderDA(DA_KEY); else loadDA(DA_KEY);
+                });
+            });
+        }
+        function loadDA(key){
+            var body = document.getElementById('da-body');
+            body.innerHTML = '<p class="text-sm muted">加载中…</p>';
+            ensureDA().then(function(){ renderDA(key); })
+                .catch(function(e){ body.innerHTML = '<p class="text-sm text-red-600">加载失败：'+esc(e.message)+'</p>'; });
+        }
+        function renderDA(key){
+            var body = document.getElementById('da-body');
+            var am = (DA && DA.assemblies) || {};
+            var list = [];
+            Object.keys(am).forEach(function(id){
+                var it = am[id];
+                var ok = key==='all'
+                    || (key==='classic' && !it.auto_generated)
+                    || (key==='auto' && it.auto_generated);
+                if(ok) list.push(it);
+            });
+            list.sort(function(a,b){ return (b.sutra_count||0) - (a.sutra_count||0); });
+            if(!list.length){ body.innerHTML = '<p class="text-sm muted">无数据</p>'; return; }
+            var meta = DA||{};
+            var cards = list.map(function(a){
+                var sutras = (a.sutras||[]).slice(0,10).map(function(sid){
+                    return '<a href="sutras.html?load='+esc(sid)+'" class="alias-tag" style="text-decoration:none">'+esc(sid)+'</a>';
+                }).join('');
+                var more = (a.sutras||[]).length>10 ? '<span class="text-[11px] muted"> …等 '+(a.sutras.length)+' 部</span>' : '';
+                var tag = a.auto_generated
+                    ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">自动聚合</span>'
+                    : '<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">经典法会</span>';
+                return '<div class="border border-paper rounded-lg p-4 hover:shadow-md transition">'
+                    + '<div class="flex items-baseline gap-2 mb-1 flex-wrap">'
+                    + '<span class="cls-id">'+esc(a.id)+'</span>'
+                    + '<b class="text-buddha-primary">'+esc(a.name)+'</b>'
+                    + '<span class="text-[11px] muted">'+esc(a.place)+'</span>'
+                    + tag
+                    + '<span class="text-[11px] px-2 py-0.5 rounded-full bg-green-50 text-green-700">'+(a.sutra_count||0)+' 部经</span>'
+                    + '</div>'
+                    + '<div class="text-xs muted mb-2">主说：'+esc(a.buddha||'释迦牟尼佛')+' · '+esc(a.description||'')+'</div>'
+                    + (a.significance ? '<div class="text-[11px] text-stone-600 mb-2">义理意义：'+esc(a.significance)+'</div>' : '')
+                    + '<div>'+sutras+more+'</div>'
+                    + '</div>';
+            }).join('');
+            body.innerHTML = '<p class="text-xs muted mb-3">共 '+list.length+' 个法会 · 关联经文总数 '+esc(meta.sutras_linked||0)+' 部 · 数据版本 '+esc(meta.version||'')+'</p>'
+                + '<div class="grid md:grid-cols-2 gap-3 max-h-[620px] overflow-y-auto">'+cards+'</div>';
+        }
+
+        // ===== 事件层·结集（Council） =====
+        var EV = null;
+        function ensureEV(){
+            if(EV) return Promise.resolve(EV);
+            return fetch('../ontology/instances/events.json',{cache:'no-cache'})
+                .then(function(r){return r.json();})
+                .then(function(d){ EV = d; return d; });
+        }
+        function initCO(){
+            var btn = document.getElementById('co-load');
+            if(btn) btn.addEventListener('click', loadCO);
+        }
+        function loadCO(){
+            var body = document.getElementById('co-body');
+            body.innerHTML = '<p class="text-sm muted">加载中…</p>';
+            ensureEV().then(renderCO).catch(function(e){ body.innerHTML='<p class="text-sm text-red-600">加载失败：'+esc(e.message)+'</p>'; });
+        }
+        function renderCO(){
+            var body = document.getElementById('co-body');
+            var list = (EV && EV.councils) || [];
+            if(!list.length){ body.innerHTML='<p class="text-sm muted">无数据</p>'; return; }
+            var cards = list.map(function(c){
+                var sutras = (c.related_sutras||[]).map(function(sid){
+                    return '<a href="sutras.html?load='+esc(sid)+'" class="alias-tag" style="text-decoration:none">'+esc(sid)+'</a>';
+                }).join('');
+                var parts = (c.participants||[]).map(function(p){return '<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 mr-1">'+esc(p)+'</span>';}).join('');
+                return '<div class="border border-paper rounded-lg p-4 hover:shadow-md transition">'
+                    + '<div class="flex items-baseline gap-2 mb-1 flex-wrap">'
+                    + '<span class="cls-id">'+esc(c.id)+'</span>'
+                    + '<b class="text-buddha-primary">'+esc(c.label_zh)+'</b>'
+                    + '<span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">结集</span>'
+                    + '</div>'
+                    + '<div class="text-xs muted mb-1">时间：'+esc(c.time||'')+' · 地点：'+esc(c.place||'')+' · 主持：'+esc(c.presider||'')+'</div>'
+                    + (parts ? '<div class="mb-1">'+parts+'</div>' : '')
+                    + '<div class="text-[12px] text-buddha-dark/90 mb-2">'+esc(c.outcome||'')+'</div>'
+                    + '<div class="text-[11px] text-stone-500 mb-1">出处：'+esc(c.source||'')+'</div>'
+                    + '<div>'+sutras+'</div>'
+                    + '</div>';
+            }).join('');
+            body.innerHTML = '<p class="text-xs muted mb-3">共 '+list.length+' 次结集/结社 · 数据版本 '+esc(EV && EV._meta ? EV._meta.version : '')+'</p>'
+                + '<div class="grid md:grid-cols-2 gap-3">'+cards+'</div>';
+        }
+
+        // ===== 事件层·译经/传法（TransmissionEvent） =====
+        var TR_KEY = 'lineage';
+        function initTR(){
+            var btn = document.getElementById('tr-load');
+            if(btn) btn.addEventListener('click', function(){ loadTR(TR_KEY); });
+            document.querySelectorAll('.tr-tab').forEach(function(t){
+                t.addEventListener('click', function(){
+                    TR_KEY = t.getAttribute('data-k');
+                    document.querySelectorAll('.tr-tab').forEach(function(b){
+                        var on = b===t;
+                        b.className = 'tr-tab px-3 py-1 rounded-full ' + (on?'bg-buddha-primary text-white':'bg-white border border-paper hover:bg-paper');
+                    });
+                    if(EV) renderTR(TR_KEY); else loadTR(TR_KEY);
+                });
+            });
+        }
+        function loadTR(key){
+            var body = document.getElementById('tr-body');
+            body.innerHTML = '<p class="text-sm muted">加载中…</p>';
+            ensureEV().then(function(){ renderTR(key); })
+                .catch(function(e){ body.innerHTML='<p class="text-sm text-red-600">加载失败：'+esc(e.message)+'</p>'; });
+        }
+        function renderTR(key){
+            var body = document.getElementById('tr-body');
+            var all = (EV && EV.transmission_events) || [];
+            var list = all.filter(function(t){
+                // 兜底 total_translated
+                if(!t.total_translated) t.total_translated = (t.related_sutras||[]).length;
+                if(!t.key_sutras) t.key_sutras = [];
+                if(key==='lineage') return (t.subtype||'').indexOf('传法')>=0 || (t.subtype||'').indexOf('求法')>=0;
+                if(key==='major') return (t.key_sutras && t.key_sutras.length) || (t.subtype||'').indexOf('传法')>=0 || (t.subtype||'').indexOf('失译')>=0;
+                return true;
+            });
+            list.sort(function(a,b){
+                var sa = (t_subtype_order(a.subtype))*1000000 - (a.total_translated||0);
+                var sb = (t_subtype_order(b.subtype))*1000000 - (b.total_translated||0);
+                return sa-sb;
+            });
+            function t_subtype_order(s){ if(!s) return 9; if(s.indexOf('传法')>=0) return 0; if(s.indexOf('求法')>=0) return 1; if(s.indexOf('失译')>=0||s.indexOf('阙译')>=0) return 3; return 2; }
+            if(!list.length){ body.innerHTML='<p class="text-sm muted">无数据</p>'; return; }
+            var cards = list.slice(0, key==='all'?600:200).map(function(t){
+                var key_sutras = (t.key_sutras||[]).map(function(sid){
+                    return '<a href="sutras.html?load='+esc(sid)+'" class="alias-tag" style="text-decoration:none;background:#fef3c7">'+esc(sid)+'</a>';
+                }).join('');
+                var sutras = (t.related_sutras||[]).slice(0,key==='all'?6:8).map(function(sid){
+                    if((t.key_sutras||[]).indexOf(sid)>=0) return '';
+                    return '<a href="sutras.html?load='+esc(sid)+'" class="alias-tag" style="text-decoration:none">'+esc(sid)+'</a>';
+                }).filter(Boolean).join('');
+                var more = (t.total_translated && t.total_translated>(t.key_sutras||[]).length && t.total_translated>8) ? '<span class="text-[11px] muted"> …等 '+(t.total_translated)+' 部</span>' : '';
+                var tagColor = (t.subtype||'').indexOf('传法')>=0 ? 'bg-purple-50 text-purple-700' : 'bg-sky-50 text-sky-700';
+                var parts = (t.participants||[]).slice(0,8).map(function(p){return '<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 mr-1">'+esc(p)+'</span>';}).join('');
+                return '<div class="border border-paper rounded-lg p-4 hover:shadow-md transition">'
+                    + '<div class="flex items-baseline gap-2 mb-1 flex-wrap">'
+                    + '<span class="cls-id">'+esc(t.id)+'</span>'
+                    + '<b class="text-buddha-primary">'+esc(t.label_zh)+'</b>'
+                    + '<span class="text-[11px] px-2 py-0.5 rounded-full '+tagColor+'">'+esc(t.subtype||'译经')+'</span>'
+                    + (t.total_translated ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-green-50 text-green-700">'+t.total_translated+' 部经</span>' : '')
+                    + '</div>'
+                    + '<div class="text-xs muted mb-1">主持/译主：'+esc(t.presider||'')+(t.sponsor?' · 护持：'+esc(t.sponsor):'')+'</div>'
+                    + '<div class="text-xs muted mb-1">时间：'+esc(t.time||'')+(t.place?' · 地点：'+esc(t.place):'')+'</div>'
+                    + (parts ? '<div class="mb-1">'+parts+'</div>' : '')
+                    + '<div class="text-[12px] text-buddha-dark/90 mb-2">'+esc(t.outcome||'')+'</div>'
+                    + '<div>'+key_sutras+sutras+more+'</div>'
+                    + '</div>';
+            }).join('');
+            body.innerHTML = '<p class="text-xs muted mb-3">共显示 '+Math.min(list.length,key==='all'?400:200)+' / '+list.length+' 个译经/传法事件 · 数据版本 '+esc(EV && EV._meta ? EV._meta.version : '')+(key==='all'?'（仅显示前 400 个）':'（重要传法+主要译师）')+'</p>'
+                + '<div class="grid md:grid-cols-2 gap-3 max-h-[620px] overflow-y-auto">'+cards+'</div>';
+        }
+
+        // ===== 事件层·故事（StoryEvent） =====
+        var ST_KEY = 'famous';
+        function initST(){
+            var btn = document.getElementById('st-load');
+            if(btn) btn.addEventListener('click', function(){ loadST(ST_KEY); });
+            document.querySelectorAll('.st-tab').forEach(function(t){
+                t.addEventListener('click', function(){
+                    ST_KEY = t.getAttribute('data-k');
+                    document.querySelectorAll('.st-tab').forEach(function(b){
+                        var on = b===t;
+                        b.className = 'st-tab px-3 py-1 rounded-full ' + (on?'bg-buddha-primary text-white':'bg-white border border-paper hover:bg-paper');
+                    });
+                    if(EV) renderST(ST_KEY); else loadST(ST_KEY);
+                });
+            });
+        }
+        function loadST(key){
+            var body = document.getElementById('st-body');
+            body.innerHTML = '<p class="text-sm muted">加载中…</p>';
+            ensureEV().then(function(){ renderST(key); })
+                .catch(function(e){ body.innerHTML='<p class="text-sm text-red-600">加载失败：'+esc(e.message)+'</p>'; });
+        }
+        function renderST(key){
+            var body = document.getElementById('st-body');
+            var all = (EV && EV.story_events) || [];
+            var list = all.filter(function(s){
+                if(key==='famous') return !s.chapter_title;
+                if(key==='auto') return !!s.chapter_title;
+                return true;
+            });
+            if(!list.length){ body.innerHTML='<p class="text-sm muted">无数据</p>'; return; }
+            // group by source_sutra for famous
+            var cards;
+            if(key==='famous'){
+                cards = list.map(function(s){
+                    var fig = (s.figure||[]).map(function(f){return '<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 mr-1">'+esc(f)+'</span>';}).join('');
+                    return '<div class="border border-paper rounded-lg p-4 hover:shadow-md transition">'
+                        + '<div class="flex items-baseline gap-2 mb-1 flex-wrap">'
+                        + '<b class="text-buddha-primary">'+esc(s.label_zh)+'</b>'
+                        + '<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">'+esc(s.subtype||'故事')+'</span>'
+                        + '<a href="sutras.html?load='+esc(s.source_sutra)+'" class="alias-tag" style="text-decoration:none">'+esc(s.source_sutra)+' '+esc(s.source_title||'')+'</a>'
+                        + '</div>'
+                        + (fig?'<div class="mb-1">'+fig+'</div>':'')
+                        + '<div class="text-[12px] text-buddha-dark/90">'+esc(s.description||'')+'</div>'
+                        + '</div>';
+                }).join('');
+            } else {
+                // 按源经分组显示
+                var groups = {};
+                list.forEach(function(s){
+                    groups[s.source_sutra] = groups[s.source_sutra] || {title:s.source_title,sutra:s.source_sutra,items:[]};
+                    groups[s.source_sutra].items.push(s);
+                });
+                cards = Object.keys(groups).sort().map(function(sid){
+                    var g = groups[sid];
+                    var chapters = g.items.map(function(s){return '<li class="text-[12px]"><a href="sutras.html?load='+esc(sid)+'" class="text-buddha-primary hover:underline">'+esc(s.chapter_title)+'</a></li>';}).join('');
+                    return '<div class="border border-paper rounded-lg p-4 hover:shadow-md transition">'
+                        + '<div class="flex items-baseline gap-2 mb-2 flex-wrap">'
+                        + '<a href="sutras.html?load='+esc(sid)+'" class="alias-tag" style="text-decoration:none">'+esc(sid)+'</a>'
+                        + '<b class="text-buddha-primary">'+esc(g.title)+'</b>'
+                        + '<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">'+g.items.length+' 个故事</span>'
+                        + '</div>'
+                        + '<ul class="list-disc list-inside space-y-0.5">'+chapters+'</ul>'
+                        + '</div>';
+                }).join('');
+            }
+            body.innerHTML = '<p class="text-xs muted mb-3">共 '+list.length+' 个本生/本事/因缘故事 · 数据版本 '+esc(EV && EV._meta ? EV._meta.version : '')+'</p>'
+                + '<div class="grid md:grid-cols-2 gap-3 max-h-[620px] overflow-y-auto">'+cards+'</div>';
+        }
+
+        initM2();
+        initDA();
+        initCO();
+        initTR();
+        initST();
+
+        // 四轴×七层属性正交交互图（D3.js v7）
+        setTimeout(()=>{ if(window.OntologyOrtho) OntologyOrtho.init(); }, 120);
+    })();
+    </script>
+</body>
+</html>
